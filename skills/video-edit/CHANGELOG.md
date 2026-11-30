@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.4.1
+
+- 新增 `scripts/node_env.py`：定位 Node/npx 并打印可导出的 PATH 前缀，不要求 node/npx 已在系统 PATH。覆盖 Homebrew keg-only（`/opt/homebrew/opt/node@*/bin`）、nvm/volta/fnm 版本目录、Windows `nodejs`/`npm`/Volta/scoop 常见位置；找不到时给出安装命令。
+- Windows 执行策略：PowerShell 里 `npx` 会解析成 `npx.ps1` 报 UnauthorizedAccess。SKILL.md 与 installation.md 统一改为提示用 `npx.cmd`，并说明 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`。`ensure_dependencies.py` 内部早前已按 `.cmd` 处理。
+- `assets/continuation-note.txt` 的预览命令改为 Windows / macOS 两版，并指向 `node_env.py`；续编说明仍原样复制，不改写。
+- 单测 28 项（新增 `tests/test_node_env.py` 3 例）。
+
 ## 1.4.0
 
 - `retime.py` 支持 `--words` 与 `--allow-boundary-clip`：有词级数据时按真实词边界裁剪字幕，替代「切口跨越条目标错」的报错路径；无词级数据时行为不变。

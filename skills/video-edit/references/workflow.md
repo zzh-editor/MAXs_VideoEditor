@@ -18,7 +18,7 @@
 
 ## 渲染后交付与续编说明
 
-每个交付 MP4 `renders/<basename>.mp4` 都要有同名字幕 `renders/<basename>.srt`，以及 `renders/<basename>_续编说明.txt`。SRT 与当前最终字幕同源；MP4 默认烧录字幕，用户明确要求无字幕时才在临时导出副本隐藏字幕轨。续编说明必须原样复制技能包 `assets/continuation-note.txt`，不能针对项目改写、补文件名或重新生成内容。若任一目标名已存在，给 MP4、SRT 和说明统一换主名，从 `_v2` 开始递增，直到三个路径都未占用；不覆盖旧件。
+每个交付 MP4 `renders/<basename>.mp4` 都要有同名字幕 `renders/<basename>.srt`，以及 `renders/<basename>_续编说明.txt`。SRT 与当前最终字幕同源；MP4 默认烧录字幕，用户明确要求无字幕时才在临时导出副本隐藏字幕轨。续编说明从技能包 `assets/continuation-note.txt` 复制，只允许一处改动：把占位符 `__SKILL_DIR__` 替换成技能实际安装目录的绝对路径（例如 `/Users/…/.agents/skills/video-edit`）；其余内容原样保留，不补文件名、不针对项目改写、不重新生成。若任一目标名已存在，给 MP4、SRT 和说明统一换主名，从 `_v2` 开始递增，直到三个路径都未占用；不覆盖旧件。
 
 MP4 已生成但 SRT 或续编说明未写入时，保留成片并逐项报告缺少的交付件。
 

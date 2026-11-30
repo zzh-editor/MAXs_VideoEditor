@@ -5,7 +5,7 @@ description: 用 HyperFrames 制作或修改 MAXs、技研Labs、LeonaDesign 的
 
 # Video Edit
 
-当前版本：`1.4.1`。
+当前版本：`1.4.2`。
 
 ## When to Use This Skill
 

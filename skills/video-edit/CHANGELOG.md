@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.4.2
+
+- 续编说明的 `node_env.py` 路径改为 `__SKILL_DIR__` 占位；`workflow.md` 放开「原样复制」限制：交付时允许把 `__SKILL_DIR__` 替换成技能实际安装目录的绝对路径，其余内容仍原样保留、不针对项目改写。
+
 ## 1.4.1
 
 - 新增 `scripts/node_env.py`：定位 Node/npx 并打印可导出的 PATH 前缀，不要求 node/npx 已在系统 PATH。覆盖 Homebrew keg-only（`/opt/homebrew/opt/node@*/bin`）、nvm/volta/fnm 版本目录、Windows `nodejs`/`npm`/Volta/scoop 常见位置；找不到时给出安装命令。

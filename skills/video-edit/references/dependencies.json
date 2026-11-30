@@ -18,6 +18,10 @@
     {
       "repository": "zzh-editor/Srt-Enhancer",
       "skills": ["srt-enhancer"]
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "skills": ["impeccable"]
     }
   ],
   "services": []

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.5.0
+
+- 新增图解与包装的 anti-slop 审查：`impeccable` 列入 `references/dependencies.json`（仓库 `pbakaus/impeccable`），安装时自包含；SKILL.md 第 6 步要求落稿前跑 `impeccable detect`，命中规则改到清零，品牌例外走 `ignores` 记录。
+- 新增 `references/impeccable-review.md`：detector 用法（目标用 HTML 组合文件/预览 URL，不用 SVG，避免欠扫）、critique 深度用法、与自动 hook 的关系（https://impeccable.style/docs/hooks/#allow-the-hook-in-your-harness）。
+- SKILL.md 第 7 步：交付续编说明时把 `__SKILL_DIR__` 占位替换成本技能目录绝对路径（配套 1.4.2 的 workflow.md 放开原样复制限制）。
+
 ## 1.4.2
 
 - 续编说明的 `node_env.py` 路径改为 `__SKILL_DIR__` 占位；`workflow.md` 放开「原样复制」限制：交付时允许把 `__SKILL_DIR__` 替换成技能实际安装目录的绝对路径，其余内容仍原样保留、不针对项目改写。

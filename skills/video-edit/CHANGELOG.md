@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.5.1
+
+- `references/subtitle-handoff.md` 固定转写参数：`--language` 按源语言传（中文 `zh`，英文 `en`，不确定时省略让引擎识别），中文横屏 1080p `--max-line-length 25`、9:16 `17`，英文沿用 60/6000；禁止用英文的 60/6000 转中文，也不要把英文音频固定按 `zh` 解码。行长不合意时用 `raw.srt.raw.json` + `raw.srt.vad.json` 跑 `replay_postprocess.py` 重算，不再手写 jieba 重断或去标点。起因是技研课程切片实测中文照抄英文参数，49 条字幕最长 51 字，随后另写脚本重断。
+- `references/brand-and-opening.md` 落版改为通用「落版（MAXs / 技研Labs）」：技研Labs 课程切片和直播切片默认接落版、不询问；给出按画幅/语言在项目 assets、同批工程 `.media`、本机品牌包中查找的顺序，找不到才问用户。起因是技研Labs 节目首次交付无落版，用户追加要求后才补。
+- SKILL.md 第 1、6 步同步落版措辞。
+
 ## 1.5.0
 
 - 新增图解与包装的 anti-slop 审查：`impeccable` 列入 `references/dependencies.json`（仓库 `pbakaus/impeccable`），安装时自包含；SKILL.md 第 6 步要求落稿前跑 `impeccable detect`，命中规则改到清零，品牌例外走 `ignores` 记录。

@@ -6,6 +6,8 @@
 
 无可靠字幕时，调用 `video-transcribe` 的本地文件管线。保留其引擎选择、L3 断句复核、润色确认等检查点。这里需要原始 SRT、`raw.srt.words.json` 和 cleanup sidecar 作为后续输入；sidecar 是转写技能自然产物，不是另写一种对用户的字幕输出格式。
 
+按源语言传 `--language`，不要为了简体固定 `zh`。`--language` 是强制解码语言，不是提示：英文音频传 `zh` 会被当成中文解码，可能被翻成中文或出现低置信中文，同时还会附加 `以下是普通话的句子，使用简体中文书写。` 的引导语，后处理也按中文 jieba 和中文标点走。中文才传 `--language zh`，行长按成片排版给：横屏 1080p `--max-line-length 25`，9:16 用 17；英文传 `--language en --max-line-length 60 --max-line-ms 6000`；不确定源语言时省略 `--language` 让引擎识别，自动识别不会附带简体引导语。行长或断句不合意时，用转写留下的 `raw.srt.raw.json` + `raw.srt.vad.json` 跑 `video-transcribe` 的 `scripts/replay_postprocess.py --max-line-length <n>` 重算，不要另写 jieba 重断或去标点脚本；竖屏短行才转 `srt-enhancer` 竖屏管线。标点清理属于 `srt-enhancer` 的 finalize（`depunct`），转写阶段不负责。
+
 告诉用户本次准备先精剪、后增强；到润色确认时由用户选择“本轮跳过润色”，不能替用户选择。若用户选择先增强，按原管线完整执行并记录来源：后续完整保留的字幕复用已增强文本，不再次增强；跨切口文字先在原始词级数据上处理，再仅审核新增或受影响的字幕修改。
 
 ### 简体中文字幕硬门槛
